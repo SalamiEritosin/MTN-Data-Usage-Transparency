@@ -218,19 +218,28 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 3.	**PCRF Policy Guard API (PATCH /api/v1/subscribers/{msisdn}/data-guard):** Accepts JSON policy payloads (daily_cap_mb, cap_action, block_bg_updates, video_saver_480p, block_all_vas) and updates subscriber PCRF profiles in < 200 ms via Diameter Gx/Sy interface.<br>
 4.	**NOC Outage Correlation Webhook (POST /api/v1/network/outage-events):** Ingests verified NOC cell-site downtime events (cell_id, outage_start, outage_end, severity), queries affected active data subscribers, and invokes OCS POST /v1/bundles/extend-validity automatically.<br>
 <br>
+<br>
 
 **BUSINESS RULES**<br>
 •	**BRULE-01 (Validity Freeze Rule):** If a serving cell site is unavailable for >= 60 consecutive minutes, any active bundle on impacted lines automatically receives a +24-hour validity extension and 10% pro-rata data credit (capped at 1GB).<br>
+<br>
 •	**BRULE-02 (VAS Consent Rule):** Any third-party billing request without a cryptographic OTP verified within the preceding 120 seconds must be auto-declined with HTTP 403 CONSENT_MISSING<br>
+<br>
 •	**BRULE-03 (Burn-Rate Anomaly Rule):** If a subscriber consumes >= 500 MB within 15 minutes while screen/session state indicates background sync or idle tethering, trigger an immediate free SMS/Push warning.<br>
+<br>
 •	**BRULE-04 (First-Contact Goodwill Rule):** CS Agents are authorized to auto-credit up to 2 GB on verified first-time billing variance or outage disputes without supervisor approval.<br>
+<br>
 <br>
 
 **MoSCoW PRIORITIZATION**<br>
 •	**Must Have:** Session-level Usage Receipt (FR-01, FR-02), Daily Data Cap & Background/Video Controls (FR-03, FR-04), VAS Double Opt-In & Kill Switch (FR-06), Automated Outage Validity Freeze (FR-07), CS Unified 360° Diagnostic Console (FR-08).<br>
+<br>
 •	**Should Have:** Burn-Velocity 3x Anomaly Alerts (FR-05), Signed PDF CDR Audit Export (FR-09), Multilingual SMS Drain Summaries.<br>
+<br>
 •	**Could Have:** AI-powered weekly 'Bundle Optimizer' recommending cheaper social/night plans based on personal usage patterns.<br>
+<br>
 •	**Won't Have (This Release):** Retroactive manual recalculation of historical CDRs older than 90 days prior to platform launch.<br>
+<br>
 <br>
 
 
