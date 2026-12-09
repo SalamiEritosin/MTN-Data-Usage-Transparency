@@ -252,6 +252,8 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 |  **US-003**  |	As a subscriber affected by a network outage, I want my bundle expiry frozen and compensated automatically so I do not lose paid data during downtime.	| Given a serving tower experiences a NOC-verified outage exceeding 60 minutes, when service is restored, then a subscriber’s active bundle validity is automatically extended by +24 hours, a goodwill MB credit is applied, and they receive a confirmation SMS. |
 |  **US-004**  |	As a subscriber, I want third-party VAS deductions blocked unless I confirm via OTP so my data/airtime is never drained silently.	| Given a third-party VAS provider initiates a subscription charge on a subscriber’s line, when no OTP double opt-in token exists (or Block All VAS is ON), Then OCS must reject the charge immediately and logs a blocked attempt without deducting balance. |
 |  **US-005**  |	As a CS Agent (180), I want a unified diagnostic view of a customer's CDRs, VAS, and tower outages so I can resolve depletion disputes on the first call.	| Given a customer calls 180 reporting rapid data loss, When a CS Agent enters their MSISDN in the Unified Console, Then they must see session-level usage, VAS status, and local tower outage history on one screen and can issue a 1-click goodwill credit or signed CDR receipt. |
+<br>
+<br>
 
 **TO-BE PROCESS** <br>
 1. Customer purchases a bundle and optionally activates Data Guard (Daily MB Cap, Background Update Blocker, 480p Video Saver, VAS Lock<br>
@@ -263,58 +265,70 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 <br>
 
 **PROPOSED SOLUTION**
-Component	Purpose	Key Capabilities
-1. Granular Usage Ledger & Receipt	Eliminate 'no trace' data exhaustion distrust	5-minute CDR ingestion, app-category tagging (Video, Background, Social, Hotspot), MyMTN App receipt, *323# USSD top-3 drain SMS, SHA-256 signed PDF export.
-2. Data Guard & PCRF Policy Engine	Prevent rapid unintended consumption & high spend shock	User-defined daily MB/GB spend caps, network-level OS/App background update blocker, 480p Smart Video Saver, and 3x burn-velocity push/SMS alerts.
-3. VAS Cryptographic Consent Gate	Eliminate silent third-party deductions	Mandatory network-level OTP double opt-in before OCS charging, single-click 'Block All Third-Party Billing' toggle, full VAS audit history.
-4. NOC Outage Shield & Validity Freeze	Compensate subscribers fairly for network outages	Automated cell-site alarm correlation (> 60m downtime), automatic +24h bundle validity extension, pro-rata SLA goodwill MB credit, proactive SMS notification.
-5. CS Agent 360° Unified Diagnostic View	Accelerate 180 resolution & deflect NCC 622 escalations	Single-pane view of session CDRs, device vs. network delta, VAS logs, and tower outages; 1-click goodwill credit workflow; standardized NCC audit handoff.
+| Component	| Purpose	| Key Capabilities | 
+| ---------- | ------- | ----------- |
+| **1. Granular Usage Ledger & Receipt** |	Eliminate 'no trace' data exhaustion distrust	| 5-minute CDR ingestion, app-category tagging (Video, Background, Social, Hotspot), MyMTN App receipt, *323# USSD top-3 drain SMS, SHA-256 signed PDF export. |
+| **2. Data Guard & PCRF Policy Engine** | Prevent rapid unintended consumption & high spend shock |	User-defined daily MB/GB spend caps, network-level OS/App background update blocker, 480p Smart Video Saver, and 3x burn-velocity push/SMS alerts. |
+| **3. VAS Cryptographic Consent Gate** |	Eliminate silent third-party deductions |	Mandatory network-level OTP double opt-in before OCS charging, single-click 'Block All Third-Party Billing' toggle, full VAS audit history. |
+| **4. NOC Outage Shield & Validity Freeze** |	Compensate subscribers fairly for network outages |	Automated cell-site alarm correlation (> 60m downtime), automatic +24h bundle validity extension, pro-rata SLA goodwill MB credit, proactive SMS notification. |
+| **5. CS Agent 360° Unified Diagnostic View** |	Accelerate 180 resolution & deflect NCC 622 escalations |	Single-pane view of session CDRs, device vs. network delta, VAS logs, and tower outages; 1-click goodwill credit workflow; standardized NCC audit handoff. |
+<br>
+<br>
+
+**AGILE PRODUCT BACKLOG**
+| Sprint	| Epic	| User Stories	| Priority |
+| ----- | ------- | ---------- | --------- |
+| **Sprint 1** |	E1: Real-Time CDR Ingestion & Usage Ledger	| US-001 (Session CDR streaming, DPI traffic tagging, Usage Ledger REST API)	| Critical |
+| **Sprint 2** |	E2: Customer Transparency UI & USSD	| US-001 (MyMTN 'Where My Data Went' screen, *323# SMS drain summary, Signed PDF export)	| Critical |
+| **Sprint 3** |	E3: Data Guard & VAS Consent Shield	| US-002, US-004 (Daily MB cap, Background update blocker, 480p saver, VAS OTP gate & kill switch) 3x burn-velocity push/SMS alerts	| Critical |
+| **Sprint 4** |	E4: NOC Outage Validity Freeze Engine	| US-003 (NOC alarm webhook, HLR/VLR cell correlation, +24h validity extension & goodwill credit)	| High |
+| **Sprint 5** |	E5: CS Agent 360° Console & Burn Alerts	| US-005 (Unified CS diagnostic dashboard, 1-click refund workflow)	| High |
+<br>
+<br>
 
 
-AGILE PRODUCT BACKLOG
-Sprint	Epic	User Stories	Priority
-Sprint 1	E1: Real-Time CDR Ingestion & Usage Ledger	US-001 (Session CDR streaming, DPI traffic tagging, Usage Ledger REST API)	Critical
-Sprint 2	E2: Customer Transparency UI & USSD	US-001 (MyMTN 'Where My Data Went' screen, *323# SMS drain summary, Signed PDF export)	Critical
-Sprint 3	E3: Data Guard & VAS Consent Shield	US-002, US-004 (Daily MB cap, Background update blocker, 480p saver, VAS OTP gate & kill switch) 3x burn-velocity push/SMS alerts	Critical
-Sprint 4	E4: NOC Outage Validity Freeze Engine	US-003 (NOC alarm webhook, HLR/VLR cell correlation, +24h validity extension & goodwill credit)	High
-Sprint 5	E5: CS Agent 360° Console & Burn Alerts	US-005 (Unified CS diagnostic dashboard, 1-click refund workflow)	High
+# UAT TEST CASES
+| ID	| Scenario	| Precondition	| Action	| Expected Result |
+| --- | --------- | ------------- | --------| --------------- |
+| **UAT-001** |	Session-level usage receipt accuracy	| Subscriber has active 10GB bundle and streams 250MB video on 5G.	|Open MyMTN Data Usage Receipt 5 minutes after session ends.	| Session appears with exact timestamp, 250 MB deducted, 5G badge, and Video Streaming category. |
+| **UAT-002** |	Daily data cap & background blocker enforcement |	Subscriber sets Daily Cap = 500 MB and toggles Background Update Blocker = ON.	| Trigger background OS update and browse until daily usage hits 500 MB. |	Background update traffic is blocked; at 500 MB, data throttles/pauses and SMS alert is delivered. |
+| **UAT-003** |	Automated outage validity freeze & credit |	Subscriber has active bundle; serving cell site logs 75-minute NOC outage. |	NOC publishes outage restoration event to Outage Correlation API.	| Bundle expiry automatically extends by +24 hours, goodwill MB is credited, and confirmation SMS is sent. |
+| **UAT-004** |	Unauthorized VAS charge rejection	| Subscriber has Block All VAS = ON (or no OTP double opt-in completed).	| Third-party VAS aggregator sends charging request to OCS.	| OCS blocks deduction 
+(403 CONSENT_MISSING), balance remains unchanged, and attempt is logged. |
+| **UAT-005** |	CS Agent 360° first-contact dispute resolution	| Subscriber calls 180 disputing rapid depletion on line with recent background sync.	| CS Agent searches MSISDN in Unified Diagnostic Console.	| Agent views session CDR breakdown, tower status, and VAS history on one screen and exports signed PDF receipt. |
+<br>
+<br>
+
+# REQUIREMENT TRACEABILITY MATRIX
+| Business Requirement |	Functional Requirement	| User Story	| UAT Test Case |
+| -------------------- | ------------------------ | ----------- | ------------- |
+| **BR-01 (Itemized Session Usage)** | FR-01, FR-02	| US-001	| UAT-001 |
+| **BR-02 (Spend Caps & Data Saver Controls)** |	FR-03, FR-04, FR-05	| US-002	| UAT-002 |
+| **BR-03 (VAS Double Opt-In & Kill Switch)** | FR-06	| US-004	| UAT-004 |
+| **BR-04 (Outage Validity Freeze & Credit)** |	FR-07	| US-003	| UAT-003 |
+| **BR-05 (Unified CS 360° Diagnostic View)** |	FR-08	| US-005	| UAT-005 |
+| **BR-06 (Signed CDR Audit Statement)** | FR-09	US-001, | US-005	| UAT-005 |
+<br>
+<br>
 
 
+# BUSINESS KPIs TABLE
+| Business KPI |	Current Baseline (2026)	| Target Post-Implementation (6 Months) |	Measurement Source |
+| ------------ | ------------------------ | ------------------------------------- | ------------------ |
+| **NCC 622 Data Depletion Escalations** |	12,212 complaints (52% industry share) |	<= 4,800 complaints (-60%)	| NCC Consumer Portal & Regulatory Logs |
+| **Average Perceived Monthly Bundle Longevity** |	~3.6 days (86.5 hrs in audit sample) |	>= 14 days (+280% longevity)	| OCS Bundle Lifecycle Analytics |
+| **CS 180 First-Contact Resolution (FCR)** | Rate	38%	| >= 82%	| CS CRM & Unified Console Telemetry |
+| **Unexplained Billing Variance Disputes** |	14.7% of depletion tickets	| < 1.0%	| Usage Ledger Audit Engine |
+| **Unauthorized / Silent VAS Complaints** |	17.3% of audit tickets	| 0.0% (Eliminated)	| OCS Consent Gate Rejection Logs |
+| **Outage-Impacted Lines Auto-Compensated** |	< 5% (Manual claims only)	| 100% (Outages > 60 mins)	| NOC Outage Correlation Engine |
+| **Customer Satisfaction (CSAT) on Data Transparency** |	1.48 / 5.0	| >= 4.2 / 5.0	| Post-Interaction MyMTN & 180 Surveys |
+<br>
+<br>
+<br>
+<br>
 
+# AUTHOR
 
-
-UAT TEST CASES
-ID	Scenario	Precondition	Action	Expected Result
-UAT-001	Session-level usage receipt accuracy	Subscriber has active 10GB bundle and streams 250MB video on 5G.	Open MyMTN Data Usage Receipt 5 minutes after session ends.	Session appears with exact timestamp, 250 MB deducted, 5G badge, and Video Streaming category.
-UAT-002	Daily data cap & background blocker enforcement	Subscriber sets Daily Cap = 500 MB and toggles Background Update Blocker = ON.	Trigger background OS update and browse until daily usage hits 500 MB.	Background update traffic is blocked; at 500 MB, data throttles/pauses and SMS alert is delivered.
-UAT-003	Automated outage validity freeze & credit	Subscriber has active bundle; serving cell site logs 75-minute NOC outage.	NOC publishes outage restoration event to Outage Correlation API.	Bundle expiry automatically extends by +24 hours, goodwill MB is credited, and confirmation SMS is sent.
-UAT-004	Unauthorized VAS charge rejection	Subscriber has Block All VAS = ON (or no OTP double opt-in completed).	Third-party VAS aggregator sends charging request to OCS.	OCS blocks deduction 
-(403 CONSENT_MISSING), balance remains unchanged, and attempt is logged.
-UAT-005	CS Agent 360° first-contact dispute resolution	Subscriber calls 180 disputing rapid depletion on line with recent background sync.	CS Agent searches MSISDN in Unified Diagnostic Console.	Agent views session CDR breakdown, tower status, and VAS history on one screen and exports signed PDF receipt.
-
-
-REQUIREMENT TRACEABILITY MATRIX
-Business Requirement	Functional Requirement	User Story	UAT Test Case
-BR-01 (Itemized Session Usage)	FR-01, FR-02	US-001	UAT-001
-BR-02 (Spend Caps & Data Saver Controls)	FR-03, FR-04, FR-05	US-002	UAT-002
-BR-03 (VAS Double Opt-In & Kill Switch)	FR-06	US-004	UAT-004
-BR-04 (Outage Validity Freeze & Credit)	FR-07	US-003	UAT-003
-BR-05 (Unified CS 360° Diagnostic View)	FR-08	US-005	UAT-005
-BR-06 (Signed CDR Audit Statement)	FR-09	US-001, US-005	UAT-005
-
-
-
-
-
-BUSINESS KPIs TABLE
-Business KPI	Current Baseline (2026)	Target Post-Implementation (6 Months)	Measurement Source
-NCC 622 Data Depletion Escalations (6-Mo)	12,212 complaints (52% industry share)	<= 4,800 complaints (-60%)	NCC Consumer Portal & Regulatory Logs
-Average Perceived Monthly Bundle Longevity	~3.6 days (86.5 hrs in audit sample)	>= 14 days (+280% longevity)	OCS Bundle Lifecycle Analytics
-CS 180 First-Contact Resolution (FCR) Rate	38%	>= 82%	CS CRM & Unified Console Telemetry
-Unexplained Billing Variance Disputes	14.7% of depletion tickets	< 1.0%	Usage Ledger Audit Engine
-Unauthorized / Silent VAS Complaints	17.3% of audit tickets	0.0% (Eliminated)	OCS Consent Gate Rejection Logs
-Outage-Impacted Lines Auto-Compensated	< 5% (Manual claims only)	100% (Outages > 60 mins)	NOC Outage Correlation Engine
-Customer Satisfaction (CSAT) on Data Transparency	1.48 / 5.0	>= 4.2 / 5.0	Post-Interaction MyMTN & 180 Surveys
 
 
 
