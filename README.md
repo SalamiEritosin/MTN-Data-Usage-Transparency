@@ -241,16 +241,17 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 •	**Won't Have (This Release):** Retroactive manual recalculation of historical CDRs older than 90 days prior to platform launch.<br>
 <br>
 <br>
+<br>
 
 
-**USER STORY & ACCEPTANC CRITERIA**
-| ID |	User Story	| Acceptance Criteria (Given / When / Then) |
-| ------- | ----------- | ------------ |
-US-001	As a mobile data subscriber, I want to see an itemized session breakdown of where my data went so that I can verify every megabyte deducted.	Given a subscriber has an active data bundle and completed a data session, when they open Data Usage Receipt in MyMTN App (or dial *323#), Then they must see timestamped sessions with exact MB used, network type (4G/5G), and traffic category within 5 minutes of session end.
-US-002	As a cost-conscious subscriber, I want to set a daily data cap and block background updates/HD auto play so my monthly bundle does not finish prematurely.	Given a subscriber enable Daily Cap = 500MB, Background Blocker = ON, and 480p Video Saver = ON, when their daily usage hits 500MB or an OS update attempts to run over mobile data, then background updates are blocked, video streams cap at 480p, and data pauses/throttles at 500MB with an SMS/Push alert.
-US-003	As a subscriber affected by a network outage, I want my bundle expiry frozen and compensated automatically so I do not lose paid data during downtime.	Given a serving tower experiences a NOC-verified outage exceeding 60 minutes, when service is restored, then a subscriber’s active bundle validity is automatically extended by +24 hours, a goodwill MB credit is applied, and they receive a confirmation SMS.
-US-004	As a subscriber, I want third-party VAS deductions blocked unless I confirm via OTP so my data/airtime is never drained silently.	Given a third-party VAS provider initiates a subscription charge on a subscriber’s line, when no OTP double opt-in token exists (or Block All VAS is ON), Then OCS must reject the charge immediately and logs a blocked attempt without deducting balance.
-US-005	As a CS Agent (180), I want a unified diagnostic view of a customer's CDRs, VAS, and tower outages so I can resolve depletion disputes on the first call.	Given a customer calls 180 reporting rapid data loss, When a CS Agent enters their MSISDN in the Unified Console, Then they must see session-level usage, VAS status, and local tower outage history on one screen and can issue a 1-click goodwill credit or signed CDR receipt.
+**USER STORY & ACCEPTANCE CRITERIA**
+|  ID  |	User Story	| Acceptance Criteria (Given / When / Then) |
+|  -------  | ----------- | ------------ |
+|  **US-001**  |	As a mobile data subscriber, I want to see an itemized session breakdown of where my data went so that I can verify every megabyte deducted.	| Given a subscriber has an active data bundle and completed a data session, when they open Data Usage Receipt in MyMTN App (or dial *323#), Then they must see timestamped sessions with exact MB used, network type (4G/5G), and traffic category within 5 minutes of session end. |
+|  **US-002**  |	As a cost-conscious subscriber, I want to set a daily data cap and block background updates/HD auto play so my monthly bundle does not finish prematurely.	| Given a subscriber enable Daily Cap = 500MB, Background Blocker = ON, and 480p Video Saver = ON, when their daily usage hits 500MB or an OS update attempts to run over mobile data, then background updates are blocked, video streams cap at 480p, and data pauses/throttles at 500MB with an SMS/Push alert. |
+|  **US-003**  |	As a subscriber affected by a network outage, I want my bundle expiry frozen and compensated automatically so I do not lose paid data during downtime.	| Given a serving tower experiences a NOC-verified outage exceeding 60 minutes, when service is restored, then a subscriber’s active bundle validity is automatically extended by +24 hours, a goodwill MB credit is applied, and they receive a confirmation SMS. |
+|  **US-004**  |	As a subscriber, I want third-party VAS deductions blocked unless I confirm via OTP so my data/airtime is never drained silently.	| Given a third-party VAS provider initiates a subscription charge on a subscriber’s line, when no OTP double opt-in token exists (or Block All VAS is ON), Then OCS must reject the charge immediately and logs a blocked attempt without deducting balance. |
+|  **US-005**  |	As a CS Agent (180), I want a unified diagnostic view of a customer's CDRs, VAS, and tower outages so I can resolve depletion disputes on the first call.	| Given a customer calls 180 reporting rapid data loss, When a CS Agent enters their MSISDN in the Unified Console, Then they must see session-level usage, VAS status, and local tower outage history on one screen and can issue a 1-click goodwill credit or signed CDR receipt. |
 
 **TO-BE PROCESS** <br>
 1. Customer purchases a bundle and optionally activates Data Guard (Daily MB Cap, Background Update Blocker, 480p Video Saver, VAS Lock<br>
@@ -258,6 +259,7 @@ US-005	As a CS Agent (180), I want a unified diagnostic view of a customer's CDR
 3. If NOC Telemetry detects a cell-site outage > 60 mins, the Outage Shield Engine automatically freezes bundle validity (+24h) and credits SLA goodwill MB.<br>
 4. Customer views live session receipts in MyMTN App or *323# USSD; if an anomaly occurs, Burn-Rate Engine alerts the user immediately.<br>
 5. If Customer contacts 180, the CS Agent inspects the Unified 360° Diagnostic Console, resolves the issue with verified evidence or instant goodwill credit, and provides a signed PDF receipt—preventing NCC 622 escalation.<br>
+<br>
 <br>
 
 **PROPOSED SOLUTION**
