@@ -287,7 +287,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 <br>
 
 
-# UAT TEST CASES
+**UAT TEST CASES**
 | ID	| Scenario	| Precondition	| Action	| Expected Result |
 | --- | --------- | ------------- | --------| --------------- |
 | **UAT-001** |	Session-level usage receipt accuracy	| Subscriber has active 10GB bundle and streams 250MB video on 5G.	|Open MyMTN Data Usage Receipt 5 minutes after session ends.	| Session appears with exact timestamp, 250 MB deducted, 5G badge, and Video Streaming category. |
@@ -299,7 +299,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 <br>
 <br>
 
-# REQUIREMENT TRACEABILITY MATRIX
+**REQUIREMENT TRACEABILITY MATRIX**
 | Business Requirement |	Functional Requirement	| User Story	| UAT Test Case |
 | -------------------- | ------------------------ | ----------- | ------------- |
 | **BR-01 (Itemized Session Usage)** | FR-01, FR-02	| US-001	| UAT-001 |
@@ -312,7 +312,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 <br>
 
 
-# BUSINESS KPIs TABLE
+**BUSINESS KPIs TABLE**
 | Business KPI |	Current Baseline (2026)	| Target Post-Implementation (6 Months) |	Measurement Source |
 | ------------ | ------------------------ | ------------------------------------- | ------------------ |
 | **NCC 622 Data Depletion Escalations** |	12,212 complaints (52% industry share) |	<= 4,800 complaints (-60%)	| NCC Consumer Portal & Regulatory Logs |
@@ -327,7 +327,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 <br>
 <br>
 
-# AUTHOR
+**AUTHOR**
 
 
 
