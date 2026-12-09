@@ -100,6 +100,7 @@ MTN subscribers experience rapid, untraceable exhaustion of purchased mobile dat
 | **Retail Data Subscribers**	| Real-world frustration with sudden data depletion, unwanted VAS deductions, lack of itemized usage clarity, and unfair outage experiences.	| Complaint Ticket Trend Analysis, survey	| "When your data bundle drops faster than expected, what specific usage breakdown or control would immediately give you clarity and confidence?" |
 
 <br>
+<br>
 
 **RACI MATRIX** <br>
 Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
@@ -117,6 +118,7 @@ Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
 | **Customer Launch Comms & Usage Education**	| I |	C	| I	| I	| I	| C	| C	| A/R	| I	| I	| C	| I |
 
 <br>
+<br>
 
 **AS-IS PROCESS** <br>
 1. Customer purchases a data bundle (e.g., 10GB Monthly) via USSD or MyMTN App and uses mobile data across 4G/5G.<br>
@@ -125,6 +127,7 @@ Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
 4. CS Agent views only total bundle purchase and zero-balance timestamp (no granular CDR trace), delivers a scripted explanation ('check background apps'), and closes the ticket without evidence.<br>
 5. Customer remains dissatisfied, logs an escalation via NCC 622, or ports out to a competitor.<br>
 
+<br>
 <br>
 
 **GAP ANALYSIS TABLE**
@@ -136,6 +139,7 @@ Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
 | **VAS & Third-Party Billing**	| Legacy single-click web banners allow unintended VAS subscriptions that drain balance.	| Mandatory network-level OTP double opt-in and 1-click 'Block All Third-Party Billing' toggle.	| Missing cryptographic consent validation gate in OCS charging flow. |
 | **CS & NCC Dispute Handling**	| Agents lack granular session logs, leading to scripted denials and high NCC 622 escalations.	| Unified 360° Agent Console with instant CDR audit, 1-click dispute refund, and signed PDF export.	| Siloed billing, VAS, and network outage tools in CS CRM. |
 
+<br>
 <br>
 
 **5 WHYs & ROOT-CAUSE ANALYSIS**<br>
@@ -153,6 +157,8 @@ Because MTN provides no real-time burn-velocity warnings, no daily MB spend caps
 Because MTN's billing systems expose zero session-level transparency (14.7% pure traceability gap) and CS agents respond with generic scripts rather than verifiable, timestamped usage receipts.<br>
 <br>
 •	**Why 5 (Root Cause):** Architectural disconnect between core network charging (OCS/PCRF/NOC) and customer-facing transparency, leaving subscribers blind to session-level consumption, unprotected against silent VAS/background drains, and uncompensated during network outages.<br>
+
+<br>
 
 
 
