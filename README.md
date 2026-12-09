@@ -101,6 +101,7 @@ MTN subscribers experience rapid, untraceable exhaustion of purchased mobile dat
 
 <br>
 <br>
+<br>
 
 **RACI MATRIX** <br>
 Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
@@ -127,6 +128,7 @@ Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
 4. CS Agent views only total bundle purchase and zero-balance timestamp (no granular CDR trace), delivers a scripted explanation ('check background apps'), and closes the ticket without evidence.<br>
 5. Customer remains dissatisfied, logs an escalation via NCC 622, or ports out to a competitor.<br>
 
+<br>
 <br>
 <br>
 
@@ -159,6 +161,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 •	**Why 5 (Root Cause):** Architectural disconnect between core network charging (OCS/PCRF/NOC) and customer-facing transparency, leaving subscribers blind to session-level consumption, unprotected against silent VAS/background drains, and uncompensated during network outages.<br>
 
 <br>
+<br>
 
 **ROOT-CAUSE ANALYSIS TABLE**
 | Findings 	| Dataset Evidence 	| Business & Customer Implication |
@@ -170,6 +173,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 | **5. Outage-Induced Bundle Expiry** | 8.7% primary driver (130/1500); avg 131.1 mins outage per affected ticket; CSAT 1.37/5.	| Subscribers lose paid validity windows during tower downtime, amplifying perceived high cost of data. |
 | **6. Hotspot / Multi-Device Tethering Spikes** | 4.0% of tickets (60/1500); avg 4,431 MB variance when tethered laptops pull desktop updates.	| Users underestimate desktop OS/browser background consumption over mobile hotspots.|
 
+<br>
 <br>
 
 **REQUIREMENTS SPECIFICATION** <br>
@@ -254,6 +258,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 |  **US-005**  |	As a CS Agent (180), I want a unified diagnostic view of a customer's CDRs, VAS, and tower outages so I can resolve depletion disputes on the first call.	| Given a customer calls 180 reporting rapid data loss, When a CS Agent enters their MSISDN in the Unified Console, Then they must see session-level usage, VAS status, and local tower outage history on one screen and can issue a 1-click goodwill credit or signed CDR receipt. |
 <br>
 <br>
+<br>
 
 **TO-BE PROCESS** <br>
 1. Customer purchases a bundle and optionally activates Data Guard (Daily MB Cap, Background Update Blocker, 480p Video Saver, VAS Lock<br>
@@ -274,6 +279,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 | **5. CS Agent 360° Unified Diagnostic View** |	Accelerate 180 resolution & deflect NCC 622 escalations |	Single-pane view of session CDRs, device vs. network delta, VAS logs, and tower outages; 1-click goodwill credit workflow; standardized NCC audit handoff. |
 <br>
 <br>
+<br>
 
 **AGILE PRODUCT BACKLOG**
 | Sprint	| Epic	| User Stories	| Priority |
@@ -285,7 +291,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 | **Sprint 5** |	E5: CS Agent 360° Console & Burn Alerts	| US-005 (Unified CS diagnostic dashboard, 1-click refund workflow)	| High |
 <br>
 <br>
-
+<br>
 
 **UAT TEST CASES**
 | ID	| Scenario	| Precondition	| Action	| Expected Result |
@@ -293,9 +299,9 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 | **UAT-001** |	Session-level usage receipt accuracy	| Subscriber has active 10GB bundle and streams 250MB video on 5G.	|Open MyMTN Data Usage Receipt 5 minutes after session ends.	| Session appears with exact timestamp, 250 MB deducted, 5G badge, and Video Streaming category. |
 | **UAT-002** |	Daily data cap & background blocker enforcement |	Subscriber sets Daily Cap = 500 MB and toggles Background Update Blocker = ON.	| Trigger background OS update and browse until daily usage hits 500 MB. |	Background update traffic is blocked; at 500 MB, data throttles/pauses and SMS alert is delivered. |
 | **UAT-003** |	Automated outage validity freeze & credit |	Subscriber has active bundle; serving cell site logs 75-minute NOC outage. |	NOC publishes outage restoration event to Outage Correlation API.	| Bundle expiry automatically extends by +24 hours, goodwill MB is credited, and confirmation SMS is sent. |
-| **UAT-004** |	Unauthorized VAS charge rejection	| Subscriber has Block All VAS = ON (or no OTP double opt-in completed).	| Third-party VAS aggregator sends charging request to OCS.	| OCS blocks deduction 
-(403 CONSENT_MISSING), balance remains unchanged, and attempt is logged. |
+| **UAT-004** |	Unauthorized VAS charge rejection	| Subscriber has Block All VAS = ON (or no OTP double opt-in completed).	| Third-party VAS aggregator sends charging request to OCS.	| OCS blocks deduction (403 CONSENT_MISSING), balance remains unchanged, and attempt is logged. |
 | **UAT-005** |	CS Agent 360° first-contact dispute resolution	| Subscriber calls 180 disputing rapid depletion on line with recent background sync.	| CS Agent searches MSISDN in Unified Diagnostic Console.	| Agent views session CDR breakdown, tower status, and VAS history on one screen and exports signed PDF receipt. |
+<br>
 <br>
 <br>
 
@@ -308,6 +314,7 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 | **BR-04 (Outage Validity Freeze & Credit)** |	FR-07	| US-003	| UAT-003 |
 | **BR-05 (Unified CS 360° Diagnostic View)** |	FR-08	| US-005	| UAT-005 |
 | **BR-06 (Signed CDR Audit Statement)** | FR-09	US-001, | US-005	| UAT-005 |
+<br>
 <br>
 <br>
 
@@ -329,6 +336,17 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 
 **AUTHOR**
 
+**[Eritosin Salami]**
+<br>
+  [Business Analyst]
+
+- 🔗 [www.linkedin.com/in/eritosin-salami]
+- 💼 [https://github.com/SalamiEritosin]
+- 📧 [salamieritokede@gmail.com]
+
+---
+
+*Last updated: [Dec. 2026]*
 
 
 
