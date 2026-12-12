@@ -271,6 +271,9 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 
 ![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/BPMN/TO-BE%20PROCESS.png)
 <br>
+
+![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/BPMN/DFD.png)
+
 <br>
 
 **PROPOSED SOLUTION**
