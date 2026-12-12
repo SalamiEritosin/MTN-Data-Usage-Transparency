@@ -128,6 +128,8 @@ Legend: R = Responsible | A = Accountable | C = Consulted | I = Informed<br>
 4. CS Agent views only total bundle purchase and zero-balance timestamp (no granular CDR trace), delivers a scripted explanation ('check background apps'), and closes the ticket without evidence.<br>
 5. Customer remains dissatisfied, logs an escalation via NCC 622, or ports out to a competitor.<br>
 
+![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/BPMN/AS-IS%20PROCESS.png)
+
 <br>
 <br>
 <br>
@@ -266,6 +268,8 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 3. If NOC Telemetry detects a cell-site outage > 60 mins, the Outage Shield Engine automatically freezes bundle validity (+24h) and credits SLA goodwill MB.<br>
 4. Customer views live session receipts in MyMTN App or *323# USSD; if an anomaly occurs, Burn-Rate Engine alerts the user immediately.<br>
 5. If Customer contacts 180, the CS Agent inspects the Unified 360° Diagnostic Console, resolves the issue with verified evidence or instant goodwill credit, and provides a signed PDF receipt—preventing NCC 622 escalation.<br>
+
+![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/BPMN/TO-BE%20PROCESS.png)
 <br>
 <br>
 
