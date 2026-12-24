@@ -291,7 +291,10 @@ Because MTN's billing systems expose zero session-level transparency (14.7% pure
 ![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/solutions%20prototype/first.jpeg)
 ![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/solutions%20prototype/second.jpeg)
 ![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/solutions%20prototype/third.jpeg)
-![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/tree/main/solutions%20prototype)
+
+<br>
+
+![](https://github.com/SalamiEritosin/MTN-Data-Usage-Transparency/blob/main/solutions%20prototype/Frame%2010.png)
 
 **AGILE PRODUCT BACKLOG**
 | Sprint	| Epic	| User Stories	| Priority |
